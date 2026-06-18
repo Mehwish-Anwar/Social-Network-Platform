@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoodLink • Connect through Vibes</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Global App Container -->
+  <div id="app" class="auth-required">
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="glass-panel">
+      <div class="auth-header">
+        <div class="app-logo-glow">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <h1>MoodLink</h1>
+        </div>
+        <p>Your mood helps connect you with the right people</p>
+      </div>
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <h2>Welcome Back</h2>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <div class="input-icon-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="login-username" required placeholder="Enter username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" required placeholder="Enter password">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
+        <p class="auth-switch">Don't have an account? <a href="#" id="to-signup">Sign Up</a></p>
+      </form>
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <h2>Create Account</h2>
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <div class="input-icon-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="reg-username" required placeholder="Pick a unique username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-display-name">Display Name</label>
+          <div class="input-icon-wrapper">
+            <i class="fa-regular fa-address-card"></i>
+            <input type="text" id="reg-display-name" placeholder="What should we call you?">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="reg-password" required placeholder="Choose a strong password">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+        <p class="auth-switch">Already have an account? <a href="#" id="to-login">Log In</a></p>
+      </form>
+      <div id="auth-error" class="error-msg hide"></div>
+    </div>
+    <!-- Main Application UI -->
+    <div id="main-app" class="hide">
+
+      <!-- Top Global Header Bar -->
+      <header class="main-header glass-panel">
+        <div class="header-logo">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>MoodLink</span>
+        </div>
+
+        <div class="header-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-bar" placeholder="Search people, vibes, posts...">
+        </div>
+
+        <div class="header-controls">
+          <button class="icon-control-btn" id="notif-bell-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span id="header-notif-dot" class="dot-badge hide"></span>
+          </button>
+          <button class="icon-control-btn" id="header-chat-btn" title="Messages">
+            <i class="fa-regular fa-message"></i>
+          </button>
+        </div>
+      </header>
+      <div class="app-body-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-tab="feed-tab">
+              <i class="fa-solid fa-house"></i>
+              <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="vibe-match-tab">
+              <i class="fa-solid fa-heart-circle-bolt"></i>
+              <span>Vibe Match</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="mood-map-tab">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Mood Map</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="support-tab">
+              <i class="fa-solid fa-mask"></i>
+              <span>Support</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="profile-tab" id="my-profile-nav">
+              <i class="fa-regular fa-user"></i>
+              <span>Profile</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="settings-tab">
+              <i class="fa-solid fa-gear"></i>
+              <span>Settings</span>
+            </a>
+          </nav>
+          <div class="sidebar-footer">
+            <div class="current-user-card" id="user-summary-card">
+              <div class="avatar-container">
+                <img id="user-summary-avatar" src="" alt="Avatar" class="user-avatar default-avatar">
+              </div>
+              <div class="user-info">
+                <span id="user-summary-name" class="user-name">Loading...</span>
+                <span id="user-summary-username" class="user-handle">@loading</span>
+              </div>
+              <button id="logout-btn" title="Log Out"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+          </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="content-container">
+
+          <!-- HOME / FEED TAB -->
+          <section id="feed-tab" class="tab-content active">
+            <!-- Greeting & Mood Check-in Banner -->
+            <div class="mood-checkin-banner glass-panel">
+              <div class="checkin-header">
+                <div>
+                  <h2 id="feed-greeting-name">Good Morning, Ali 👋</h2>
+                  <h2 id="feed-greeting-name">Good Morning, Mehwish 👋</h2>
+                  <p class="subtitle text-secondary">How are you feeling today?</p>
+                </div>
+                <button id="trigger-mood-modal-btn" class="btn btn-secondary btn-sm">Update Mood</button>
+              </div>
+
+              <!-- Mood Selector Strip -->
+              <div class="mood-selection-strip">
+                <button class="mood-strip-btn" data-mood="happy">
+                  <div class="mood-emoji">😊</div>
+                  <span>Happy</span>
+                </button>
+                <button class="mood-strip-btn" data-mood="sad">
+                  <div class="mood-emoji">🥺</div>
+                  <span>Sad</span>
+                </button>
+                <button class="mood-strip-btn" data-mood="angry">
+                  <div class="mood-emoji">😡</div>
+                  <span>Angry</span>
+                </button>
+                <button class="mood-strip-btn" data-mood="motivated">
+                  <div class="mood-emoji">🔥</div>
+                  <span>Motivated</span>
+                </button>
+                <button class="mood-strip-btn" data-mood="relaxed">
+                  <div class="mood-emoji">😌</div>
+                  <span>Relaxed</span>
+                </button>
+                <button class="mood-strip-btn" data-mood="lonely">
+                  <div class="mood-emoji">💔</div>
+                  <span>Lonely</span>
+                </button>
+              </div>
+            </div>
+            <!-- Create Post Card -->
+            <div class="create-post-card glass-panel">
+              <div class="post-input-row">
+                <img id="post-creator-avatar" src="" alt="Avatar" class="user-avatar default-avatar">
+                <textarea id="post-content-input" placeholder="Share your thoughts..."></textarea>
+              </div>
+
+              <!-- Upload Preview Area -->
+              <div id="media-preview-container" class="hide">
+                <button id="clear-media-preview" class="close-preview-btn"><i class="fa-solid fa-xmark"></i></button>
+                <img id="image-preview" src="" alt="Upload Preview" class="hide">
+                <video id="video-preview" controls class="hide"></video>
+              </div>
+              <div class="post-actions-row">
+                <div class="upload-buttons">
+                  <label for="post-media-file" class="upload-label" title="Attach Photo">
+                    <i class="fa-regular fa-image" style="color: #6366f1;"></i>
+                    <span>Photo</span>
+                  </label>
+                  <label for="post-media-file-video" class="upload-label" title="Attach Video">
+                    <i class="fa-regular fa-circle-play" style="color: #10b981;"></i>
+                    <span>Video</span>
+                  </label>
+                  <!-- Re-using post-media-file for both -->
+                  <input type="file" id="post-media-file" accept="image/*,video/*" class="hide">
+
+                  <button id="quick-feeling-btn" class="upload-label" style="background:none; border:none; font-family:var(--font-family);">
+                    <i class="fa-regular fa-face-smile" style="color: #f59e0b;"></i>
+                    <span>Feeling</span>
+                  </button>
+
+                  <div class="privacy-select-wrapper">
+                    <i class="fa-solid fa-earth-americas" id="privacy-icon"></i>
+                    <select id="post-privacy-select">
+                      <option value="public" selected>Public</option>
+                      <option value="friends">Friends Only</option>
+                      <option value="private">Only Me</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button id="create-post-btn" class="btn btn-primary">Post</button>
+              </div>
+            </div>
+            <!-- Feed Filter Row -->
+            <div class="feed-header-row">
+              <h3>Vibes Feed</h3>
+              <button id="feed-filter-btn" class="btn btn-sm btn-secondary"><i class="fa-solid fa-sliders"></i> Filter</button>
+            </div>
+            <!-- Posts Feed Container -->
+            <div id="posts-feed" class="posts-list">
+              <div class="feed-placeholder glass-panel">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Fetching the latest vibes...</p>
+              </div>
+            </div>
+          </section>
+          <!-- VIBE MATCH TAB -->
+          <section id="vibe-match-tab" class="tab-content">
+            <div class="tab-header">
+              <h2>Vibe Match</h2>
+              <button class="icon-control-btn"><i class="fa-solid fa-sliders"></i></button>
+            </div>
+
+            <!-- Vibe Match Subtabs -->
+            <div class="subtabs-bar">
+              <button class="subtab-item active" data-subtab="for-you">For You</button>
+              <button class="subtab-item" data-subtab="near-you">Near You</button>
+            </div>
+            <!-- Recommendations Grid -->
+            <div id="vibe-match-list" class="match-list-container">
+              <!-- Dynamically populated connections cards with circular progress meters -->
+              <div class="placeholder-msg">Finding compatible matches...</div>
+            </div>
+          </section>
+          <!-- MOOD MAP TAB -->
+          <section id="mood-map-tab" class="tab-content">
+            <div class="tab-header">
+              <h2>Mood Map</h2>
+            </div>
+
+            <!-- Mood map overview panel -->
+            <div class="mood-map-stats-card glass-panel">
+              <h3>Vibe Network Emotional State</h3>
+              <div class="mood-distribution-grid" id="mood-distribution-charts">
+                <!-- Circular progress or stats charts showing general mood distributions -->
+                <div style="text-align: center; padding: 20px 0;"><i class="fa-solid fa-spinner fa-spin"></i> Loading stats...</div>
+              </div>
+            </div>
+            <!-- Mood Map listing grid -->
+            <div class="friends-mood-map-panel glass-panel">
+              <h3>Friend Mood Check-ins</h3>
+              <div id="friends-mood-map-grid" class="friends-mood-grid">
+                <!-- Dynamically populated friend cards showing mood, name, avatar -->
+                <div class="placeholder-msg">No check-ins recorded.</div>
+              </div>
+            </div>
+          </section>
+          <!-- SUPPORT TAB -->
+          <section id="support-tab" class="tab-content">
+            <div class="tab-header">
+              <h2>Anonymous Support</h2>
+              <button class="icon-control-btn" id="anon-support-help" title="Confidential Help"><i class="fa-solid fa-user-shield"></i></button>
+            </div>
+
+            <!-- Peer support banner card -->
+            <div class="support-banner-card glass-panel">
+              <div class="banner-body">
+                <h3>Need to talk?</h3>
+                <p>Share your feelings anonymously. We are here to listen and support you.</p>
+                <button id="write-anonymous-post-btn" class="btn btn-primary">Write a Post</button>
+              </div>
+              <div class="banner-graphic">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+            </div>
+
+            <!-- Support subtabs -->
+            <div class="subtabs-bar" style="margin-top: 1.5rem;">
+              <button class="subtab-item active" data-subtab="recent-anon">Recent</button>
+              <button class="subtab-item" data-subtab="following-anon">Following</button>
+            </div>
+            <!-- Peer support feeds -->
+            <div id="anonymous-posts-feed" class="posts-list" style="margin-top: 1rem;">
+              <!-- Dynamically populated anonymous post cards -->
+              <div class="feed-placeholder glass-panel">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Loading anonymous vibes...</p>
+              </div>
+            </div>
+          </section>
+          <!-- PROFILE TAB -->
+          <section id="profile-tab" class="tab-content">
+            <div class="profile-card glass-panel">
+              <div class="profile-banner"></div>
+
+              <div class="profile-main-info">
+                <div class="profile-avatar-row">
+                  <div class="profile-avatar-container">
+                    <img id="profile-view-avatar" src="" alt="Avatar" class="user-avatar default-avatar">
+                    <label for="profile-avatar-upload" class="avatar-edit-overlay" id="avatar-edit-label">
+                      <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="profile-avatar-upload" accept="image/*" class="hide">
+                  </div>
+
+                  <div class="profile-actions-area">
+                    <button id="edit-profile-btn" class="btn btn-secondary"><i class="fa-solid fa-pen-to-square"></i> Edit Profile</button>
+                    <button id="profile-connect-btn" class="btn btn-primary hide"><i class="fa-solid fa-user-plus"></i> Add Friend</button>
+                  </div>
+                </div>
+                <div class="profile-meta">
+                  <div class="profile-name-row">
+                    <h2 id="profile-view-name">Loading...</h2>
+                    <span id="profile-mood-tag" class="user-mood-badge hide">😊 Happy</span>
+                  </div>
+                  <div class="profile-badges">
+                    <span id="profile-view-username" class="user-handle">@loading</span>
+                    <span id="profile-privacy-badge" class="privacy-badge public"><i class="fa-solid fa-earth-americas"></i> Public</span>
+                  </div>
+                  <p id="profile-view-bio" class="profile-bio">No bio written yet.</p>
+                </div>
+
+                <!-- Stats Row matching screenshots -->
+                <div class="profile-stats-row">
+                  <div class="stat-box">
+                    <strong id="profile-stat-posts">0</strong>
+                    <span>Posts</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong id="profile-stat-connections">0</strong>
+                    <span>Connections</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong id="profile-stat-vibes">0</strong>
+                    <span>Vibes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Profile page local subtabs -->
+            <div class="subtabs-bar" style="margin-top: 1.5rem;">
+              <button class="profile-subtab active" data-sub="posts">Posts</button>
+              <button class="profile-subtab" data-sub="vibes">Vibes</button>
+              <button class="profile-subtab" data-sub="about">About</button>
+            </div>
+            <div id="profile-posts-feed" class="posts-list" style="margin-top: 1rem;">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+          <!-- SETTINGS & NOTIFICATIONS TAB -->
+          <section id="settings-tab" class="tab-content">
+            <div class="tab-header">
+              <h2>Notifications & Settings</h2>
+            </div>
+
+            <div class="friends-grid-section">
+              <!-- Friend Requests List Sub-Section -->
+              <div class="friends-sub-panel glass-panel">
+                <h3><i class="fa-solid fa-user-clock"></i> Friend Requests</h3>
+                <div id="pending-requests-list" class="connections-list">
+                  <div class="placeholder-msg">No pending requests</div>
+                </div>
+              </div>
+
+              <!-- Search Connections Sub-Section -->
+              <div class="friends-sub-panel glass-panel">
+                <h3><i class="fa-solid fa-user-plus"></i> Search Users</h3>
+                <div class="search-form-group">
+                  <input type="text" id="find-friend-username" placeholder="Search by username...">
+                  <button id="send-friend-req-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Friend</button>
+                </div>
+                <div id="friend-search-result-msg" class="search-feedback hide"></div>
+              </div>
+            </div>
+            <!-- Notifications listing panel -->
+            <div class="notifications-panel glass-panel" style="margin-top: 1.5rem;">
+              <div class="panel-header-row">
+                <h3><i class="fa-solid fa-bell"></i> Notifications Log</h3>
+                <button id="clear-notifications-btn" class="btn btn-sm btn-link">Clear Log</button>
+              </div>
+              <div id="notifications-list" class="notifications-list">
+                <div class="placeholder-msg">No notifications yet.</div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Right Sidebar (Online Friends & Direct Chat Openers) -->
+        <aside class="right-sidebar glass-panel">
+          <div class="sidebar-title">
+            <h3>Online Friends</h3>
+          </div>
+          <div id="online-friends-list" class="online-friends-list">
+            <div class="no-online-msg">No friends online right now</div>
+          </div>
+        </aside>
+      </div>
+      <!-- Floating Toast Notifications -->
+      <div id="toast-container" class="toast-container"></div>
+      <!-- Collapsible Active Chats Bar -->
+      <div id="active-chats-container" class="active-chats-container"></div>
+    </div>
+    <!-- Mood Picker Modal -->
+    <div id="mood-picker-modal" class="modal-overlay hide">
+      <div class="modal-content glass-panel" style="max-width: 400px; padding: 30px; border-radius: 20px;">
+        <div class="modal-header" style="border:none; padding:0; margin-bottom: 20px;">
+          <h3 style="font-size: 1.4rem; text-align: center; width: 100%;">How are you feeling now?</h3>
+          <button class="close-modal-btn" data-modal="mood-picker-modal" style="position: absolute; right: 20px; top: 20px;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 25px; font-size: 0.9rem; margin-top: -15px;">Your mood helps us connect you with the right people.</p>
+        <div class="modal-body">
+          <div class="mood-picker-grid">
+            <button class="mood-picker-btn" data-mood="happy">
+              <div class="mood-emoji">😊</div>
+              <span>Happy</span>
+            </button>
+            <button class="mood-picker-btn" data-mood="sad">
+              <div class="mood-emoji">🥺</div>
+              <span>Sad</span>
+            </button>
+            <button class="mood-picker-btn" data-mood="angry">
+              <div class="mood-emoji">😡</div>
+              <span>Angry</span>
+            </button>
+            <button class="mood-picker-btn" data-mood="motivated">
+              <div class="mood-emoji">🔥</div>
+              <span>Motivated</span>
+            </button>
+            <button class="mood-picker-btn" data-mood="relaxed">
+              <div class="mood-emoji">😌</div>
+              <span>Relaxed</span>
+            </button>
+            <button class="mood-picker-btn" data-mood="lonely">
+              <div class="mood-emoji">💔</div>
+              <span>Lonely</span>
+            </button>
+          </div>
+          <button id="modal-update-mood-submit" class="btn btn-primary btn-block" style="margin-top: 25px; padding: 12px; border-radius: 12px;">Update Mood</button>
+        </div>
+      </div>
+    </div>
+    <!-- Anonymous Post Creation Modal -->
+    <div id="anonymous-post-modal" class="modal-overlay hide">
+      <div class="modal-content glass-panel" style="max-width: 460px;">
+        <div class="modal-header">
+          <h3>Share Anonymously</h3>
+          <button class="close-modal-btn" data-modal="anonymous-post-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="anonymous-post-form">
+            <div class="form-group">
+              <label for="anon-post-content">Write your thoughts</label>
+              <textarea id="anon-post-content" placeholder="Share your struggles or feelings anonymously. Be respectul..." required></textarea>
+            </div>
+            <button type="submit" id="anon-post-submit-btn" class="btn btn-primary btn-block">Post Anonymously</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal-overlay hide">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h3>Edit Profile</h3>
+          <button class="close-modal-btn" data-modal="edit-profile-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-profile-form">
+            <div class="form-group">
+              <label for="edit-display-name">Display Name</label>
+              <input type="text" id="edit-display-name" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-bio">Bio</label>
+              <textarea id="edit-bio" placeholder="Tell the world about yourself..."></textarea>
+            </div>
+            <div class="form-group inline-checkbox">
+              <input type="checkbox" id="edit-is-private">
+              <label for="edit-is-private">Make Profile Private</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- Comments Modal -->
+    <div id="comments-modal" class="modal-overlay hide">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h3 id="comments-modal-title">Comments</h3>
+          <button class="close-modal-btn" data-modal="comments-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div id="modal-comments-list" class="modal-comments-list"></div>
+          <div class="comment-input-area">
+            <input type="text" id="modal-comment-input" placeholder="Write a comment...">
+            <button id="modal-comment-submit" class="btn btn-sm btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Client-side Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/ui.js"></script>
+</body>
+</html>
